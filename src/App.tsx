@@ -238,11 +238,8 @@ export default function App() {
             <figure className="zy-grid-figure">
               <img
                 src="/brand/logo-grid.jpg"
-                alt="Zyno Logo Geometric Construction Grid 14x by 14x"
+                alt={t.mark.gridCaption}
               />
-              <figcaption className="zy-grid-caption">
-                {t.mark.gridCaption}
-              </figcaption>
             </figure>
 
             <div className="zy-specs">
@@ -307,7 +304,7 @@ export default function App() {
                   onClick={() => handleCopyHex(swatch.hex)}
                 >
                   <div className="zy-swatch__top">
-                    <span>{isCopied ? t.color.copied : swatch.hex}</span>
+                    <span dir="ltr">{isCopied ? t.color.copied : swatch.hex}</span>
                     {isCopied ? <Check size={13} /> : <Copy size={13} />}
                   </div>
                   <div>
