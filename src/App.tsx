@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowDown, ArrowUpRight, Check, Copy, Download } from 'lucide-react';
 import { ZynoLogo, downloadZynoSvg } from './components/ZynoLogo';
 import { CONTENT, Lang } from './data/content';
@@ -43,8 +43,10 @@ export default function App() {
   const [scrolled, setScrolled] = useState(false);
   const [activeVoice, setActiveVoice] = useState(0);
   const [copiedHex, setCopiedHex] = useState<string | null>(null);
+  /* Motion section temporarily hidden — re-enable when custom assets are ready
   const [pullOffset, setPullOffset] = useState(0);
   const dragStartY = useRef<number | null>(null);
+  */
 
   const t = CONTENT[lang];
 
@@ -65,6 +67,7 @@ export default function App() {
     window.setTimeout(() => setCopiedHex(null), 1400);
   };
 
+  /* Motion section temporarily hidden — re-enable when custom assets are ready
   const handleElasticPointerDown = (e: React.PointerEvent) => {
     dragStartY.current = e.clientY;
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
@@ -86,6 +89,7 @@ export default function App() {
     }
     dragStartY.current = null;
   };
+  */
 
   const currentVoice = t.presence.voices[activeVoice];
 
@@ -105,7 +109,7 @@ export default function App() {
             <a href="#imagery">{t.nav.photos}</a>
             <a href="#color">{t.nav.color}</a>
             <a href="#typography">{t.nav.type}</a>
-            <a href="#motion">{t.nav.motion}</a>
+            {/* <a href="#motion">{t.nav.motion}</a> */}
           </nav>
 
           <div className="zy-nav__actions">
@@ -353,7 +357,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* 06 Motion & Micro-Interactions */}
+      {/* 06 Motion & Micro-Interactions (temporarily hidden until custom assets are ready)
       <section id="motion" className="zy-section zy-section--deep">
         <div className="zy-wrap">
           <div className="zy-head">
@@ -407,6 +411,7 @@ export default function App() {
           </div>
         </div>
       </section>
+      */}
 
       {/* 07 Full-Bleed Closing Spread */}
       <footer className="zy-closing">
